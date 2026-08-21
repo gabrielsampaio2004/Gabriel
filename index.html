@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magnata Idle — Construa seu Império Financeiro</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💰</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">💰 Magnata Idle</div>
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-label">Dinheiro</span>
+      <span class="stat-value" id="stat-money">R$ 0</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">Renda / seg</span>
+      <span class="stat-value" id="stat-income">R$ 0</span>
+    </div>
+    <div class="stat" id="stat-prestige-wrap" hidden>
+      <span class="stat-label">Multiplicador Holding</span>
+      <span class="stat-value" id="stat-prestige">x1.00</span>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <button id="btn-save" title="Salvar agora">💾</button>
+    <button id="btn-reset" title="Reiniciar jogo (apaga tudo)">🗑️</button>
+  </div>
+</header>
+
+<main class="game">
+
+  <section class="click-panel">
+    <button id="btn-click" class="click-button">
+      <span class="click-icon">🪙</span>
+      <span class="click-label">Trabalhar</span>
+    </button>
+    <p class="click-value">Ganha <span id="click-value-display">R$ 0</span> por clique</p>
+
+    <div id="prestige-panel" class="prestige-panel" hidden>
+      <p id="prestige-info">Funda uma Holding para ganhar pontos permanentes.</p>
+      <button id="btn-prestige" class="prestige-button">🏛️ Fundir Holding</button>
+    </div>
+  </section>
+
+  <section class="panel-tabs">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="businesses">🏢 Empresas</button>
+      <button class="tab-btn" data-tab="stocks">📈 Bolsa de Valores</button>
+      <button class="tab-btn" data-tab="upgrades">⭐ Melhorias</button>
+    </div>
+
+    <div class="tab-content active" id="tab-businesses">
+      <div id="business-list" class="card-list"></div>
+    </div>
+
+    <div class="tab-content" id="tab-stocks">
+      <div id="stocks-locked" class="locked-msg">
+        Compre a melhoria <strong>"Abrir Conta na Bolsa"</strong> em Melhorias para desbloquear investimentos.
+      </div>
+      <div id="stocks-wrap" hidden>
+        <div class="portfolio-summary">
+          <span>Carteira: <strong id="portfolio-value">R$ 0</strong></span>
+          <span>Caixa disponível: <strong id="stocks-cash">R$ 0</strong></span>
+        </div>
+        <div id="stock-list" class="card-list"></div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab-upgrades">
+      <div id="upgrade-list" class="card-list"></div>
+    </div>
+  </section>
+
+</main>
+
+<div id="toast-container"></div>
+
+<script src="game.js"></script>
+</body>
+</html>
